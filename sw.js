@@ -1,5 +1,5 @@
-const CACHE = 'dash-c53f2f9d2b';
-const FILES = ['./', './icon.png'];
+const CACHE = 'dash-6c9f46176b';
+const FILES = ['./', './icon-mc.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('dash-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
