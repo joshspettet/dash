@@ -120,6 +120,9 @@ nav button.on { color: var(--accent); }
 .guess { border: 1px dashed var(--accent); border-radius: 9px; padding: 12px; margin: 10px 0; }
 .guess b { font-weight: 500; }
 .guess .hint { margin: 6px 0 10px; }
+
+/* iOS Home Screen app: with a translucent status bar the viewport starts one status bar short, leaving a band under the page. A page at least screen-tall gets the full viewport. */
+@media (display-mode: standalone), (display-mode: fullscreen) { html { min-height: min(100lvh, calc(100% + env(safe-area-inset-top))); } }
 </style>
 </head>
 <body>
